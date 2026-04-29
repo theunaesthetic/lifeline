@@ -87,7 +87,7 @@
     font-size: 15px;
     color: var(--text-secondary);
     line-height: 1.8;
-    max-width: 480px;
+    max-width: 600px;
     margin: 0 auto;
     font-weight: 300;
   }
@@ -158,6 +158,70 @@
   }
 
   .step-line.done { background: var(--accent-light); }
+
+  /* ===== INTRO BLOCK ===== */
+  .intro-block {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 32px 40px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.15s ease both;
+  }
+
+  .intro-text p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  
+  .intro-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .intro-steps {
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .intro-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg);
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border);
+    font-size: 13.5px;
+    color: var(--text-primary);
+  }
+
+  .step-num {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 12px;
+    min-width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .intro-start {
+    text-align: center;
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 24px;
+  }
 
   /* ===== CARD ===== */
   .card {
@@ -703,6 +767,17 @@
     margin-top: 24px;
   }
 
+  /* ===== PRIVACY NOTE ===== */
+  .privacy-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+  }
+
   /* ===== ANIMATIONS ===== */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(16px); }
@@ -721,11 +796,13 @@
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 600px) {
+    .intro-block { padding: 24px 20px; }
     .card { padding: 24px 20px; }
     .form-row { grid-template-columns: 1fr; }
     .event-form-grid { grid-template-columns: 80px 1fr; }
     .step-line { width: 40px; }
     .prompt-section { padding: 24px 20px; }
+    .footer-inner { flex-wrap: wrap; text-align: center; gap: 6px 10px; }
   }
 
   .step-content { display: none; }
@@ -740,7 +817,7 @@
   <div class="header">
     <div class="header-ornament">✦ Lifeline Exercise</div>
     <h1>人生曲线图</h1>
-    <p>将你的人生重大时刻标注在时间线上，<br>以视觉化的方式看见自己的故事与模式。</p>
+    <p style="max-width: 600px;">将你的人生重大时刻标注在时间线上，以视觉化的方式看见自己的故事与模式。</p>
   </div>
 
   <!-- Step Indicator -->
@@ -763,6 +840,21 @@
 
   <!-- ===== STEP 1 ===== -->
   <div class="step-content active" id="step-1">
+    
+    <!-- Intro Block (Only visible on Step 1) -->
+    <div class="intro-block">
+      <div class="intro-text">
+        <p>本工具主要思路为：横轴标识迄今为止的年龄/时间，纵轴为事件发生的情绪状态和强度。</p>
+        <p>画出曲线并不是最终目的，而是为了在更高的视角鸟瞰自己的经历——看到自己被怎样的经历所塑造，看到在做重大选择时自己会如何选择，看到自己是否带着某些固有的模式，进而更好地理解自己、探索自己。</p>
+      </div>
+      <div class="intro-steps">
+        <div class="intro-step"><span class="step-num">1</span> <div>输入基本信息，生成你的时间轴</div></div>
+        <div class="intro-step"><span class="step-num">2</span> <div>输入重要事件，以形成曲线各点</div></div>
+        <div class="intro-step"><span class="step-num">3</span> <div>工具自动生成曲线图与专属 AI 洞察 prompt，你可以复制到自己使用的 AI 工具中获取更多反馈</div></div>
+      </div>
+      <div class="intro-start">那么，从输入基本信息开始吧 ✨</div>
+    </div>
+
     <div class="card">
       <div class="card-title">基本信息输入</div>
       <div class="card-subtitle">这些信息仅用于生成你的人生时间轴。</div>
@@ -815,24 +907,24 @@
         <div class="event-form-grid">
           <div class="form-group">
             <label>发生年龄</label>
-            <input type="number" id="evtAge" placeholder="岁" min="0" id="evtAge">
+            <input type="number" id="evtAge" placeholder="岁" min="0">
           </div>
           <div class="form-group">
             <label>事件名称（≤30字）</label>
-            <input type="text" id="evtName" placeholder="如：考上大学、父母离婚..." maxlength="30">
+            <input type="text" id="evtName" placeholder="如：获得第一个offer" maxlength="30">
           </div>
         </div>
 
         <div class="slider-group" style="margin-bottom: 16px;">
           <label>情绪强度</label>
           <div class="slider-wrap">
-            <input type="range" id="evtValue" min="-5" max="5" step="0.5" value="0" oninput="updateSliderValue(this)">
+            <input type="range" id="evtValue" min="-5" max="5" step="1" value="0" oninput="updateSliderValue(this)">
             <div class="slider-value" id="sliderDisplay">0</div>
           </div>
           <div class="slider-labels">
-            <span>-5 极度痛苦</span>
+            <span>-5 痛苦/低落</span>
             <span>基准线 0</span>
-            <span>+5 极度喜悦</span>
+            <span>+5 喜悦/成就</span>
           </div>
         </div>
 
@@ -898,8 +990,13 @@
     </div>
   </div>
 
-</div>
+  <!-- Privacy Note -->
+  <div class="privacy-note">
+    为保护隐私，本工具为纯前端页面，仅使用内存存储，刷新后信息即刻消失，不会保存在本地或云端。<br>
+    因此也建议一次性填写完毕，请勿中途刷新、离开或停留太久。
+  </div>
 
+</div>
 <!-- ===== EDIT MODAL ===== -->
 <div class="modal-overlay" id="edit-modal">
   <div class="modal">
@@ -919,13 +1016,13 @@
     <div class="slider-group" style="margin-bottom:16px;">
       <label>情绪强度</label>
       <div class="slider-wrap">
-        <input type="range" id="editValue" min="-5" max="5" step="0.5" value="0" oninput="updateSliderValue(this, 'editSliderDisplay')">
+        <input type="range" id="editValue" min="-5" max="5" step="1" value="0" oninput="updateSliderValue(this, 'editSliderDisplay')">
         <div class="slider-value" id="editSliderDisplay">0</div>
       </div>
       <div class="slider-labels">
-        <span>-5 极度痛苦</span>
-        <span>0</span>
-        <span>+5 极度喜悦</span>
+        <span>-5 痛苦/低落</span>
+        <span>基准线 0</span>
+        <span>+5 喜悦/成就</span>
       </div>
     </div>
 
@@ -943,7 +1040,7 @@
 
 <script>
 // ===== STATE =====
-let events = [];
+let events =[];
 let editIndex = -1;
 let chartInstance = null;
 
@@ -968,11 +1065,20 @@ function goToStep(n) {
 }
 
 function goToStep2() {
-  const byYear = parseInt(document.getElementById('birthYear').value);
-  if (!byYear || byYear < 1920 || byYear > new Date().getFullYear() - 5) {
+  const byInput = document.getElementById('birthYear');
+  const byYear = parseInt(byInput.value);
+  const now = new Date().getFullYear();
+  if (!byYear || byYear < 1920 || byYear > now - 5) {
     alert('请输入有效的出生年份');
     return;
   }
+  
+  // Update currentAge reliably before moving on
+  const newAge = now - byYear;
+  document.getElementById('currentAge').value = newAge;
+  document.getElementById('evtAge').max = newAge;
+  document.getElementById('editAge').max = newAge;
+
   goToStep(2);
 }
 
@@ -1013,7 +1119,7 @@ function toggleHints() {
 
 // ===== SLIDER =====
 function updateSliderValue(el, displayId = 'sliderDisplay') {
-  const v = parseFloat(el.value);
+  const v = parseInt(el.value);
   const display = document.getElementById(displayId);
   display.textContent = v > 0 ? '+' + v : v;
   display.style.color = v > 0 ? 'var(--positive)' : v < 0 ? 'var(--negative)' : 'var(--text-secondary)';
@@ -1023,7 +1129,7 @@ function updateSliderValue(el, displayId = 'sliderDisplay') {
 function addEvent() {
   const age = parseInt(document.getElementById('evtAge').value);
   const name = document.getElementById('evtName').value.trim();
-  const value = parseFloat(document.getElementById('evtValue').value);
+  const value = parseInt(document.getElementById('evtValue').value);
   const note = document.getElementById('evtNote').value.trim();
   const maxAge = parseInt(document.getElementById('currentAge').value);
 
@@ -1103,7 +1209,7 @@ function closeModal() {
 function confirmEdit() {
   const age = parseInt(document.getElementById('editAge').value);
   const name = document.getElementById('editName').value.trim();
-  const value = parseFloat(document.getElementById('editValue').value);
+  const value = parseInt(document.getElementById('editValue').value);
   const note = document.getElementById('editNote').value.trim();
   const maxAge = parseInt(document.getElementById('currentAge').value);
 
@@ -1128,7 +1234,8 @@ function renderChart() {
   const title = nickname ? nickname + ' 的人生曲线' : '我的人生曲线';
   document.getElementById('chart-title').textContent = title;
 
-  const endAge = currentAge + 5;
+  const maxEventAge = events.length ? Math.max(...events.map(e => e.age)) : 0;
+  const endAge = Math.max(currentAge + 5, maxEventAge + 2);
 
   // Calculate tick interval based on age
   let tickInterval;
@@ -1136,28 +1243,14 @@ function renderChart() {
   else if (currentAge <= 50) tickInterval = 5;
   else tickInterval = 8;
 
-  // Sort events and handle same-age vertical offset
   const sortedEvents = [...events].sort((a, b) => a.age - b.age);
-  const ageCounts = {};
-  const processedEvents = sortedEvents.map(e => {
-    ageCounts[e.age] = (ageCounts[e.age] || 0) + 1;
-    return { ...e, _offset: ageCounts[e.age] - 1 };
-  });
-  // Re-adjust offsets so multiple points at same age are centered
-  Object.keys(ageCounts).forEach(age => {
-    const count = ageCounts[age];
-    const pts = processedEvents.filter(e => e.age == age);
-    pts.forEach((e, i) => {
-      e._adjustedValue = e.value + (i - (count - 1) / 2) * 0.3;
-    });
-  });
 
   // Always prepend origin point (0, 0)
-  const dataPoints = [
+  const dataPoints =[
     { x: 0, y: 0, originalValue: 0, name: '起点', note: '' },
-    ...processedEvents.map(e => ({
+    ...sortedEvents.map(e => ({
       x: e.age,
-      y: e._adjustedValue !== undefined ? e._adjustedValue : e.value,
+      y: e.value,
       originalValue: e.value,
       name: e.name,
       note: e.note
@@ -1237,7 +1330,7 @@ function renderChart() {
   // Baseline label plugin
   const baselinePlugin = {
     id: 'baselineLabel',
-    afterDraw(chart) {
+    beforeDatasetsDraw(chart) {
       const { ctx, scales } = chart;
       const yZero = scales.y.getPixelForValue(0);
       const xLeft = scales.x.left;
@@ -1245,7 +1338,7 @@ function renderChart() {
       ctx.font = '11px "Noto Sans SC", sans-serif';
       ctx.fillStyle = 'rgba(120,110,100,0.6)';
       ctx.textAlign = 'right';
-      ctx.fillText('基准线', xLeft - 4, yZero + 4);
+      ctx.fillText('基准线', xLeft - 6, yZero + 4);
       ctx.restore();
     }
   };
@@ -1253,8 +1346,9 @@ function renderChart() {
   chartInstance = new Chart(ctx, {
     type: 'line',
     data: {
-      datasets: [{
+      datasets:[{
         data: dataPoints,
+        clip: false, /* Ensure point at (0,0) is not clipped */
         borderColor: '#c67c3a',
         borderWidth: 2.5,
         pointBackgroundColor: dataPoints.map((p, i) => i === 0 ? '#b0a898' : p.originalValue > 0 ? '#c67c3a' : p.originalValue < 0 ? '#6b8fa8' : '#b0a898'),
@@ -1272,6 +1366,9 @@ function renderChart() {
       maintainAspectRatio: true,
       aspectRatio: 2.2,
       interaction: { mode: 'point' },
+      layout: {
+        padding: { left: 16 } /* Give room for point at origin */
+      },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -1295,7 +1392,7 @@ function renderChart() {
               if (d.x === 0 && d.name === '起点') return '基准线起点';
               const v = d.originalValue;
               const vStr = v > 0 ? '+' + v : '' + v;
-              const lines = [`情绪强度：${vStr}`];
+              const lines =[`情绪强度：${vStr}`];
               if (d.note) lines.push(`备注：${d.note}`);
               return lines;
             }
@@ -1324,7 +1421,6 @@ function renderChart() {
           min: -5.8,
           max: 5.8,
           afterFit(axis) {
-            // Ensure "基准线" (3 CJK chars ≈ 36px) always fits left of the axis
             if (axis.width < 48) axis.width = 48;
           },
           ticks: {
@@ -1345,7 +1441,7 @@ function renderChart() {
         }
       }
     },
-    plugins: [fillPlugin, baselinePlugin]
+    plugins:[fillPlugin, baselinePlugin]
   });
 }
 
@@ -1446,12 +1542,10 @@ function saveChart() {
   btn.disabled = true;
 
   try {
-    // Get the chart canvas
     const chartCanvas = document.getElementById('lifelineChart');
     const nickname = document.getElementById('nickname').value.trim();
     const title = nickname ? nickname + ' 的人生曲线' : '人生曲线';
 
-    // Create a new canvas with title + chart
     const padding = { top: 60, right: 40, bottom: 40, left: 40 };
     const exportCanvas = document.createElement('canvas');
     const deviceRatio = 2;
@@ -1460,29 +1554,23 @@ function saveChart() {
     const ec = exportCanvas.getContext('2d');
     ec.scale(deviceRatio, deviceRatio);
 
-    // White background
     ec.fillStyle = '#ffffff';
     ec.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
 
-    // Subtle warm tint strip at top
     ec.fillStyle = 'rgba(240,220,200,0.15)';
     ec.fillRect(0, 0, exportCanvas.width, padding.top);
 
-    // Title
     ec.font = '500 20px "Georgia", serif';
     ec.fillStyle = '#2d2820';
     ec.textAlign = 'center';
     ec.fillText(title, (chartCanvas.width + padding.left + padding.right) / 2, 36);
 
-    // Subtitle
     ec.font = '300 11px "Arial", sans-serif';
     ec.fillStyle = '#b0a898';
     ec.fillText('TIME · EMOTION · STORY', (chartCanvas.width + padding.left + padding.right) / 2, 52);
 
-    // Draw chart
     ec.drawImage(chartCanvas, padding.left, padding.top, chartCanvas.width, chartCanvas.height);
 
-    // Download
     const link = document.createElement('a');
     link.download = (nickname || '人生曲线') + '.png';
     link.href = exportCanvas.toDataURL('image/png', 1.0);
@@ -1498,7 +1586,7 @@ function saveChart() {
 // ===== RESTART =====
 function restart() {
   if (!confirm('确认重新开始？所有数据将清空。')) return;
-  events = [];
+  events =[];
   document.getElementById('birthYear').value = '';
   document.getElementById('currentAge').value = '';
   document.getElementById('nickname').value = '';
